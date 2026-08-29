@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Catch the Object</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- INTRO -->
+
+    <div class="screen" id="introScreen">
+
+        <h1>Catch the Object</h1>
+
+        <p>Think you can catch it?</p>
+
+        <button onclick="showWarning()">
+            START
+        </button>
+
+    </div>
+
+
+
+    <!-- WARNING -->
+
+    <div class="screen hidden" id="warningScreen">
+
+        <h1>⚠ Warning</h1>
+
+        <p>This game uses the whole screen.</p>
+
+        <p>There is no Back, Close, or Exit button.</p>
+
+        <button onclick="showWordScreen()">
+            CONTINUE
+        </button>
+
+    </div>
+
+
+
+    <!-- WORD -->
+
+    <div class="screen hidden" id="wordScreen">
+
+        <h1>Choose a Word</h1>
+
+        <p>What word would you like to use?</p>
+
+        <input
+            type="text"
+            id="secretWord"
+            placeholder="Enter any word"
+            maxlength="20"
+        >
+
+        <button onclick="startGame()">
+            START GAME
+        </button>
+
+    </div>
+
+
+
+    <!-- GAME -->
+
+    <div class="screen hidden" id="gameScreen">
+
+        <canvas id="drawingCanvas"></canvas>
+
+        <div id="gameObject">
+            🔵
+        </div>
+
+
+        <!-- Hidden discovery message -->
+
+        <div
+            id="discoveryMessage"
+            class="hidden"
+        >
+
+            <p>Something was detected...</p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- EXIT -->
+
+    <div class="screen hidden" id="exitScreen">
+
+        <h1>You Found the Exit</h1>
+
+        <p>The game recognized your attempt.</p>
+
+        <button onclick="finishGame()">
+            EXIT GAME
+        </button>
+
+    </div>
+
+
+
+    <!-- RESULT -->
+
+    <div class="screen hidden" id="resultScreen">
+
+        <h1>You Escaped!</h1>
+
+        <p>Your time played:</p>
+
+        <h2 id="resultTime">
+            00:00
+        </h2>
+
+        <button onclick="location.reload()">
+            PLAY AGAIN
+        </button>
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
